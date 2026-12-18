@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دعوة فرح وأمير</title>
+<meta name="claude:search" content="Arabic wedding invitation website with a scroll that flows from a sealed envelope, to a live countdown, the invitation text, event details with a map link, and a closing scene. Navy, gold and cream with doves, a gramophone, lanterns and a chandelier. Background music plays after the first tap.">
+<style>
+/* Layout: five full-width scenes stacked in one column; each scene fades in over the one above so the scroll reads as one continuous piece. */
+:root{
+  --paper:#f7f2e7;
+  --navy:#0f1d3d;
+  --gold:#c9a45c;
+  --w:min(100vw,560px);
+}
+html{background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);overflow-x:hidden}
+.page{width:100%;display:flex;flex-direction:column;container-type:inline-size}
+.scene{position:relative;width:100%;container-type:inline-size;--f:calc(100cqw*.22)}
+.scene img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.scene+.scene{
+  margin-top:calc(var(--f)*-1);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--f));
+          mask-image:linear-gradient(to bottom,transparent 0,#000 var(--f));
+}
+#s3{--f:calc(100cqw*.34)}
+#s1{height:calc(100svh + var(--f))}
+#s1 img{height:100%;object-fit:cover;object-position:50% 40%}
+#s1{z-index:1}#s2{z-index:2}#s3{z-index:3}#s4{z-index:4}#s5{z-index:5}
+
+/* live countdown placed over the blanked digits of scene 2 */
+html.locked,html.locked body{overflow:hidden;height:100%;touch-action:none}
+#open{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#open:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.cd{position:absolute;top:57.8%;transform:translate(-50%,-50%);
+  font-family:'Amiri','Noto Naskh Arabic',Georgia,serif;font-size:11.6cqw;line-height:1;
+  color:var(--navy);direction:ltr;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.cd.c{padding-bottom:.06em}
+
+/* map hit area over the baked-in button of scene 4 */
+.map{position:absolute;left:33.4%;width:33.4%;top:85.2%;height:5.4%;display:block;border-radius:2cqw;
+  -webkit-tap-highlight-color:transparent}
+.map:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400&display=swap">
+
+</head>
+<body>
+<main class="page">
+  <section class="scene" id="s1"><img src="s1.jpg" alt="" width="1080" height="1920"><button id="open" type="button" aria-label="فتح الدعوة"></button></section>
+
+  <section class="scene" id="s2">
+    <img src="s2.jpg" alt="" width="1080" height="1920">
+    <span class="cd" id="d" style="left:28%;transform:translate(-100%,-50%)">0</span>
+    <span class="cd c" style="left:30.6%">:</span>
+    <span class="cd" id="h" style="left:39.4%">00</span>
+    <span class="cd c" style="left:47.2%">:</span>
+    <span class="cd" id="m" style="left:56%">00</span>
+    <span class="cd c" style="left:63.9%">:</span>
+    <span class="cd" id="s" style="left:72.2%">00</span>
+  </section>
+
+  <section class="scene" id="s3"><img src="s3.jpg" alt="" width="1080" height="1920"></section>
+
+  <section class="scene" id="s4">
+    <img src="s4.jpg" alt="" width="1080" height="1920">
+    <a class="map" href="https://www.google.com/maps/place/30%C2%B006'51.0%22N+31%C2%B014'31.0%22E/@30.1141701,31.2393761,17z/data=!3m1!4b1!4m4!3m3!8m2!3d30.1141701!4d31.241951?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" aria-label="مكان القاعة"></a>
+  </section>
+
+  <section class="scene" id="s5"><img src="s5.jpg" alt="" width="1080" height="1920"></section>
+</main>
+
+<audio id="bg" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+(function(){
+  var target=new Date('2027-01-06T00:00:00+02:00').getTime();
+  var D=document.getElementById('d'),H=document.getElementById('h'),M=document.getElementById('m'),S=document.getElementById('s');
+  function p(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var t=Math.max(0,Math.floor((target-Date.now())/1000));
+    D.textContent=Math.floor(t/86400);
+    H.textContent=p(Math.floor(t%86400/3600));
+    M.textContent=p(Math.floor(t%3600/60));
+    S.textContent=p(t%60);
+  }
+  tick();setInterval(tick,1000);
+
+  var a=document.getElementById('bg'),root=document.documentElement;
+  root.classList.add('locked');
+  document.getElementById('open').addEventListener('click',function(){
+    root.classList.remove('locked');
+    try{var r=a.play();if(r&&r.catch)r.catch(function(){})}catch(e){}
+    var s2=document.getElementById('s2');
+    window.scrollTo({top:s2.getBoundingClientRect().top+window.scrollY,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
